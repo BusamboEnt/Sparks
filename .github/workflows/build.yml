@@ -1,0 +1,59 @@
+# .github/workflows/build.yml
+#
+# GitHub Actions CI workflow for the Sparks Android app.
+#
+# Triggered on every push or pull request to the main branch.
+# Builds the debug APK to confirm the app compiles correctly.
+#
+# References:
+#   - https://github.com/marketplace/actions/automated-build-android-app-with-github-action
+#   - https://github.com/IMAD5112/Github-actions/blob/main/.github/workflows/build.yml
+
+name: Build Sparks Android App
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up JDK 17 (required for AGP 8.x and Kotlin)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      # Step 3: Grant execute permission to the Gradle wrapper script
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # Step 4: Download the Gradle wrapper JAR if not present
+      # (ensures CI can run ./gradlew without the binary being committed)
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
+
+      # Step 5: Build the debug APK
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      # Step 6: Upload the APK as a build artifact for download
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparks-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7

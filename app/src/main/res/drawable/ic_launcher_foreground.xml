@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Launcher icon foreground – a spark/lightning bolt for the Sparks brand.
+    Designed as a vector drawable for crisp rendering at all densities.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Spark bolt shape – centred in the 108x108 artboard -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62,18 L42,54 L55,54 L46,90 L76,48 L60,48 Z"/>
+</vector>

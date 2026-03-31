@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base theme for the Sparks app.
+         Extends Material3 light theme for modern UI components. -->
+    <style name="Theme.Sparks" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Primary brand colour -->
+        <item name="colorPrimary">@color/accent_orange</item>
+        <item name="colorPrimaryVariant">@color/accent_orange_light</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Secondary / accent -->
+        <item name="colorSecondary">@color/accent_yellow</item>
+        <item name="colorSecondaryVariant">@color/accent_yellow</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/background_main</item>
+        <item name="colorSurface">@color/card_background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/background_main</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
